@@ -11,15 +11,16 @@ publish = false
 # Independently locked graphical application; the console workspace stays GUI-free.
 [workspace]
 resolver = "2"
+exclude = ["vendor/alcairn-libs"]
 
 [dependencies]
-alcard-l10n = { path = "../../crates/alcard-l10n" }
-alcard-settings-core = { path = "../../crates/alcard-settings-core" }
+alcard-l10n = { path = "vendor/alcairn-libs/rust/crates/alcard-l10n" }
+alcard-settings-core = { path = "vendor/alcairn-libs/rust/crates/alcard-settings-core" }
 smithay-client-toolkit = { version = "=0.21.1", default-features = false, features = ["calloop", "xkbcommon"] }
 tiny-skia = { version = "=0.12.0", default-features = false, features = ["std", "simd"] }
 chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
-alcard-ui = { path = "../../crates/alcard-ui", features = ["artwork"] }
-alcard-lock-state = { path = "../../crates/alcard-lock-state" }
+alcard-ui = { path = "vendor/alcairn-libs/rust/crates/alcard-ui", features = ["artwork"] }
+alcard-lock-state = { path = "vendor/alcairn-libs/rust/crates/alcard-lock-state" }
 futures-lite = "2.6.1"
 wayland-client = "0.31.15"
 wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
